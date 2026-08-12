@@ -1,5 +1,15 @@
 # InternTrack
 
+## Live Demo
+
+🚀 **[Open InternTrack](https://interntrack-uzse.onrender.com/)**
+
+The live demo provides an interactive dashboard for managing internship and job applications.
+
+### API Documentation
+
+📚 **[Open Swagger API Docs](https://interntrack-uzse.onrender.com/docs)**
+
 A full-stack internship and job application tracker built with Python, FastAPI, SQLAlchemy, SQLite, HTML, CSS, and JavaScript.
 
 InternTrack helps users manage internship and job applications, track their application status, search and filter opportunities, and view application statistics through a simple web dashboard.
