@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternTrack</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>InternTrack</h1>
+        <p>Internship & Job Application Tracker</p>
+    </header>
+
+    <main>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Applied</h3>
+                <p id="applied">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Assessment</h3>
+                <p id="assessment">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Interview</h3>
+                <p id="interview">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Offers</h3>
+                <p id="offers">0</p>
+            </div>
+
+        </section>
+
+
+        <section class="controls">
+
+            <input
+                type="text"
+                id="companySearch"
+                placeholder="Search company..."
+            >
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Assessment">Assessment</option>
+                <option value="Interview">Interview</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Offer">Offer</option>
+            </select>
+
+            <button onclick="loadApplications()">
+                Search
+            </button>
+
+            <button onclick="openForm()">
+                + Add Application
+            </button>
+
+        </section>
+
+
+        <section class="applications">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationTable">
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <section id="applicationForm" class="form-container">
+
+            <h2>Add Application</h2>
+
+            <input
+                type="text"
+                id="company"
+                placeholder="Company"
+            >
+
+            <input
+                type="text"
+                id="role"
+                placeholder="Role"
+            >
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Location"
+            >
+
+            <select id="status">
+
+                <option value="Applied">Applied</option>
+                <option value="Assessment">Assessment</option>
+                <option value="Interview">Interview</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Offer">Offer</option>
+
+            </select>
+
+            <input
+                type="date"
+                id="appliedDate"
+            >
+
+            <input
+                type="url"
+                id="jobUrl"
+                placeholder="Job URL"
+            >
+
+            <textarea
+                id="notes"
+                placeholder="Notes"
+            ></textarea>
+
+            <button onclick="addApplication()">
+                Save Application
+            </button>
+
+            <button onclick="closeForm()">
+                Cancel
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
