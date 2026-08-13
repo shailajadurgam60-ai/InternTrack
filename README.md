@@ -2,7 +2,7 @@
 
 ## Live Demo
 
-🚀 **[Open InternTrack](https://interntrack-uzse.onrender.com/)**
+🚀 **[Open InternTrack](https://interntrack-uzse.onrender.com)**
 
 The live demo provides an interactive dashboard for managing internship and job applications.
 
