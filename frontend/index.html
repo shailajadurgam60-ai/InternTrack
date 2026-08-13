@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,154 +12,247 @@
 
 <body>
 
-    <header>
-        <h1>InternTrack</h1>
-        <p>Internship & Job Application Tracker</p>
-    </header>
+<header>
+    <h1>InternTrack</h1>
+    <p>Internship & Job Application Tracker</p>
+</header>
 
-    <main>
+<main>
 
-        <section class="stats">
+    <!-- Statistics -->
+    <section class="stats">
 
-            <div class="stat-card">
-                <h3>Total</h3>
-                <p id="total">0</p>
-            </div>
+        <div class="stat-card">
+            <h3>Total</h3>
+            <p id="total">0</p>
+        </div>
 
-            <div class="stat-card">
-                <h3>Applied</h3>
-                <p id="applied">0</p>
-            </div>
+        <div class="stat-card">
+            <h3>Applied</h3>
+            <p id="applied">0</p>
+        </div>
 
-            <div class="stat-card">
-                <h3>Assessment</h3>
-                <p id="assessment">0</p>
-            </div>
+        <div class="stat-card">
+            <h3>Assessment</h3>
+            <p id="assessment">0</p>
+        </div>
 
-            <div class="stat-card">
-                <h3>Interview</h3>
-                <p id="interview">0</p>
-            </div>
+        <div class="stat-card">
+            <h3>Interview</h3>
+            <p id="interview">0</p>
+        </div>
 
-            <div class="stat-card">
-                <h3>Offers</h3>
-                <p id="offers">0</p>
-            </div>
+        <div class="stat-card">
+            <h3>Offers</h3>
+            <p id="offers">0</p>
+        </div>
 
-        </section>
+    </section>
 
 
-        <section class="controls">
+    <!-- Search and Filters -->
+    <section class="controls">
+
+        <div class="search-container">
 
             <input
                 type="text"
                 id="companySearch"
                 placeholder="Search company..."
+                autocomplete="off"
+                oninput="showCompanySuggestions()"
             >
 
-            <select id="statusFilter">
-                <option value="">All Statuses</option>
-                <option value="Applied">Applied</option>
-                <option value="Assessment">Assessment</option>
-                <option value="Interview">Interview</option>
-                <option value="Rejected">Rejected</option>
-                <option value="Offer">Offer</option>
-            </select>
+            <div
+                id="companySuggestions"
+                class="suggestions"
+            ></div>
 
-            <button onclick="loadApplications()">
-                Search
+        </div>
+
+
+       <select id="statusFilter">
+         <option value="">All Statuses</option>
+         <option value="Applied">Applied</option>
+         <option value="Assessment">Assessment</option>
+         <option value="Interview">Interview</option>
+         <option value="Rejected">Rejected</option>
+         <option value="Offer">Offer</option>
+       </select>
+
+
+        <button onclick="loadApplications()">
+            Search
+        </button>
+
+
+        <button onclick="openForm()">
+            + Add Application
+        </button>
+
+    </section>
+
+
+    <!-- Applications -->
+    <section class="applications">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="applicationTable"></tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- Add Application Form -->
+    <section
+        id="applicationForm"
+        class="form-container"
+    >
+
+        <h2>Add Application</h2>
+
+        <input
+            type="text"
+            id="company"
+            placeholder="Company"
+        >
+
+        <input
+            type="text"
+            id="role"
+            placeholder="Role"
+        >
+
+        <input
+            type="text"
+            id="location"
+            placeholder="Location"
+        >
+
+        <select id="status">
+
+            <option value="Applied">Applied</option>
+            <option value="Assessment">Assessment</option>
+            <option value="Interview">Interview</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Offer">Offer</option>
+
+        </select>
+
+        <input
+            type="date"
+            id="appliedDate"
+        >
+
+        <input
+            type="url"
+            id="jobUrl"
+            placeholder="Job URL"
+        >
+
+        <textarea
+            id="notes"
+            placeholder="Notes"
+        ></textarea>
+
+        <button onclick="addApplication()">
+            Save Application
+        </button>
+
+        <button onclick="closeForm()">
+            Cancel
+        </button>
+
+    </section>
+
+
+    <!-- Application Details -->
+    <section
+        id="applicationDetails"
+        class="details-container"
+    >
+
+        <div class="details-header">
+
+            <h2 id="detailCompany">
+                Application Details
+            </h2>
+
+            <button onclick="closeDetails()">
+                Close
             </button>
 
-            <button onclick="openForm()">
-                + Add Application
-            </button>
-
-        </section>
+        </div>
 
 
-        <section class="applications">
+        <div class="details-content">
 
-            <table>
+            <p>
+                <strong>Role:</strong>
+                <span id="detailRole"></span>
+            </p>
 
-                <thead>
-                    <tr>
-                        <th>Company</th>
-                        <th>Role</th>
-                        <th>Location</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+            <p>
+                <strong>Location:</strong>
+                <span id="detailLocation"></span>
+            </p>
 
-                <tbody id="applicationTable">
-                </tbody>
+            <p>
+                <strong>Status:</strong>
+                <span id="detailStatus"></span>
+            </p>
 
-            </table>
+            <p>
+                <strong>Applied Date:</strong>
+                <span id="detailDate"></span>
+            </p>
 
-        </section>
+            <p>
+                <strong>Job URL:</strong>
+                <a
+                    id="detailJobUrl"
+                    href="#"
+                    target="_blank"
+                >
+                    Open Job Posting
+                </a>
+            </p>
 
 
-        <section id="applicationForm" class="form-container">
-
-            <h2>Add Application</h2>
-
-            <input
-                type="text"
-                id="company"
-                placeholder="Company"
-            >
-
-            <input
-                type="text"
-                id="role"
-                placeholder="Role"
-            >
-
-            <input
-                type="text"
-                id="location"
-                placeholder="Location"
-            >
-
-            <select id="status">
-
-                <option value="Applied">Applied</option>
-                <option value="Assessment">Assessment</option>
-                <option value="Interview">Interview</option>
-                <option value="Rejected">Rejected</option>
-                <option value="Offer">Offer</option>
-
-            </select>
-
-            <input
-                type="date"
-                id="appliedDate"
-            >
-
-            <input
-                type="url"
-                id="jobUrl"
-                placeholder="Job URL"
-            >
+            <label for="detailNotes">
+                <strong>Notes</strong>
+            </label>
 
             <textarea
-                id="notes"
-                placeholder="Notes"
+                id="detailNotes"
+                placeholder="Add notes about this application..."
             ></textarea>
 
-            <button onclick="addApplication()">
-                Save Application
+            <button onclick="saveNotes()">
+                Save Notes
             </button>
 
-            <button onclick="closeForm()">
-                Cancel
-            </button>
+        </div>
 
-        </section>
+    </section>
 
-    </main>
+</main>
 
-    <script src="/static/script.js"></script>
+<script src="/static/script.js"></script>
 
 </body>
 </html>

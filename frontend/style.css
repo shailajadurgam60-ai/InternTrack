@@ -31,6 +31,9 @@ main {
     margin: 30px auto;
 }
 
+
+/* Statistics */
+
 .stats {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -42,7 +45,7 @@ main {
     padding: 20px;
     border-radius: 8px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .stat-card h3 {
@@ -55,6 +58,9 @@ main {
     font-weight: bold;
 }
 
+
+/* Controls */
+
 .controls {
     background: white;
     margin-top: 25px;
@@ -62,6 +68,11 @@ main {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-container {
+    position: relative;
 }
 
 input,
@@ -84,6 +95,39 @@ button {
     color: white;
 }
 
+button:hover {
+    opacity: 0.9;
+}
+
+
+/* Company suggestions */
+
+.suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.suggestion-item:hover {
+    background: #f1f1f1;
+}
+
+
+/* Applications table */
+
 .applications {
     background: white;
     margin-top: 20px;
@@ -102,6 +146,13 @@ td {
     border-bottom: 1px solid #ddd;
     text-align: left;
 }
+
+td button {
+    margin-right: 5px;
+}
+
+
+/* Add application form */
 
 .form-container {
     display: none;
@@ -126,6 +177,43 @@ textarea {
     min-height: 100px;
 }
 
+
+/* Application details */
+
+.details-container {
+    display: none;
+    background: white;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.details-content p {
+    margin-bottom: 12px;
+}
+
+.details-content label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.details-content textarea {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+
+/* Mobile */
+
 @media (max-width: 800px) {
 
     .stats {
@@ -134,5 +222,18 @@ textarea {
 
     main {
         width: 95%;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-container {
+        width: 100%;
+    }
+
+    .search-container input {
+        width: 100%;
     }
 }
